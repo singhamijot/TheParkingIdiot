@@ -1,0 +1,5 @@
+# Deploy: supabase functions deploy notify-owner-on-report --no-verify-jwt
+# Webhooks from Supabase Database Webhooks do not send a user JWT.
+
+[functions.notify-owner-on-report]
+verify_jwt = false
