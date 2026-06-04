@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Parking Idiot — Spot it. Verify it. Roast it.</title>
+<meta name="description" content="The community-powered app that lets you notify bad parkers in seconds. Spot it. Verify it. Roast it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --y:#FFE600;--y-glow:rgba(255,230,0,.5);--r:#FF453A;--g:#34C759;--b:#4A90D9;
+  --bg:#050505;--bg2:#0C0C0C;--c1:#121212;--c2:#181818;
+  --w:#fff;--m:#777;--br:#222;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font-family:'Space Grotesk',-apple-system,sans-serif;overflow-x:hidden;line-height:1.6;}
+body::-webkit-scrollbar{width:8px}
+body::-webkit-scrollbar-track{background:var(--bg)}
+body::-webkit-scrollbar-thumb{background:#222;border-radius:4px}
+
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,230,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,230,0,.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);}
+.bg-glow{position:fixed;top:-300px;left:50%;transform:translateX(-50%);width:900px;height:700px;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,230,0,.08) 0%,transparent 60%);filter:blur(40px);}
+
+.display{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:1px;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6vw;backdrop-filter:blur(12px);background:rgba(5,5,5,.6);border-bottom:1px solid transparent;transition:border-color .3s,background .3s;}
+nav.scrolled{border-bottom-color:var(--br);background:rgba(5,5,5,.85);}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;}
+.logo-beacon{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff6b6b,var(--r));
+  box-shadow:0 0 12px var(--r),0 0 24px rgba(255,69,58,.4);animation:beacon 1.6s ease-in-out infinite;}
+@keyframes beacon{0%,100%{box-shadow:0 0 12px var(--r),0 0 24px rgba(255,69,58,.4)}50%{box-shadow:0 0 4px var(--r)}}
+.logo span{color:var(--y)}
+.nav-cta{padding:9px 20px;background:var(--y);color:#000;border:none;border-radius:30px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .3s;text-decoration:none;box-shadow:0 0 0 rgba(255,230,0,0);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,230,0,.25);}
+
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6vw 60px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;background:rgba(255,230,0,.06);border:1px solid rgba(255,230,0,.2);font-size:12px;font-weight:600;letter-spacing:1px;color:var(--y);margin-bottom:28px;opacity:0;animation:fadeUp .8s .1s forwards;}
+.hero-badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 8px var(--y);animation:beacon 1.4s infinite;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,13vw,180px);line-height:.84;letter-spacing:2px;margin-bottom:24px;}
+.hero h1 .line1{display:block;opacity:0;animation:fadeUp .8s .2s forwards;}
+.hero h1 .line2{display:block;color:var(--y);text-shadow:0 0 40px var(--y-glow);opacity:0;animation:fadeUp .8s .35s forwards;}
+.hero h1 .line3{display:block;opacity:0;animation:fadeUp .8s .5s forwards;}
+.hero-sub{font-size:clamp(16px,2.2vw,21px);color:var(--m);max-width:540px;margin-bottom:40px;opacity:0;animation:fadeUp .8s .65s forwards;}
+.hero-sub strong{color:var(--w);font-weight:500;}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .8s .8s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.store-btn{display:flex;align-items:center;gap:11px;padding:13px 22px;background:var(--c1);border:1px solid var(--br);border-radius:14px;cursor:pointer;text-decoration:none;color:var(--w);transition:all .2s;}
+.store-btn:hover{border-color:var(--y);transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,230,0,.1);}
+.store-btn svg{width:26px;height:26px;flex-shrink:0;}
+.store-btn .st-top{font-size:10px;color:var(--m);line-height:1;}
+.store-btn .st-big{font-size:17px;font-weight:600;line-height:1.2;}
+
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--m);text-transform:uppercase;opacity:0;animation:fadeUp .8s 1.2s forwards;}
+.scroll-mouse{width:22px;height:36px;border:2px solid var(--m);border-radius:12px;position:relative;}
+.scroll-mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:7px;background:var(--y);border-radius:2px;animation:scrollDot 1.6s infinite;}
+@keyframes scrollDot{0%{opacity:1;top:6px}100%{opacity:0;top:18px}}
+
+section{position:relative;z-index:2;}
+.story{padding:100px 6vw;max-width:1100px;margin:0 auto;}
+.story-step{min-height:50vh;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s;}
+.story-step.in{opacity:1;transform:translateY(0);}
+.story-num{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--y);letter-spacing:3px;margin-bottom:14px;}
+.story-step h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,86px);line-height:.92;margin-bottom:20px;max-width:800px;}
+.story-step h2 .hl{color:var(--y);text-shadow:0 0 30px var(--y-glow);}
+.story-step h2 .strike{color:var(--m);text-decoration:line-through;text-decoration-color:var(--r);}
+.story-step p{font-size:clamp(16px,2vw,20px);color:var(--m);max-width:520px;}
+
+.showcase{padding:80px 6vw 120px;text-align:center;}
+.showcase-label{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:var(--y);margin-bottom:12px;}
+.showcase h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,80px);line-height:.92;margin-bottom:60px;}
+.phone-float{width:300px;height:620px;margin:0 auto;position:relative;background:var(--bg2);border-radius:44px;border:2px solid #1c1c1c;box-shadow:0 0 0 6px #0d0d0d,0 40px 100px rgba(0,0,0,.8),0 0 80px rgba(255,230,0,.06);overflow:hidden;animation:float 5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#000;border-radius:0 0 16px 16px;z-index:10;}
+.phone-stripe{height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 24px,#000 24px 48px);}
+.phone-content{padding:50px 24px 24px;display:flex;flex-direction:column;align-items:center;height:100%;}
+.phone-beacon{width:64px;height:64px;border-radius:50%;background:rgba(255,230,0,.08);border:1.5px solid rgba(255,230,0,.25);display:flex;align-items:center;justify-content:center;font-size:28px;margin:24px 0 16px;animation:beacon 1.8s infinite;}
+.phone-title{font-family:'Bebas Neue',sans-serif;font-size:46px;line-height:.85;color:var(--y);text-align:center;margin-bottom:10px;}
+.phone-tag{font-size:11px;color:var(--m);text-align:center;margin-bottom:auto;}
+.phone-card{width:100%;background:var(--c1);border:1px solid var(--br);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left;}
+.phone-card-cta{background:var(--y);}
+.phone-card-cta .pc-t{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#000;line-height:1;}
+.phone-card-cta .pc-s{font-size:10px;color:rgba(0,0,0,.55);font-weight:700;margin-top:2px;}
+
+.features{padding:100px 6vw;max-width:1200px;margin:0 auto;}
+.sec-head{text-align:center;margin-bottom:64px;}
+.sec-head .kicker{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:var(--y);margin-bottom:10px;}
+.sec-head h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,76px);line-height:.92;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+.feat-card{background:var(--c1);border:1px solid var(--br);border-radius:20px;padding:30px;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s,border-color .3s,box-shadow .3s;}
+.feat-card.in{opacity:1;transform:translateY(0);}
+.feat-card:hover{border-color:rgba(255,230,0,.3);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 40px rgba(255,230,0,.05);}
+.feat-icon{width:54px;height:54px;border-radius:14px;background:rgba(255,230,0,.08);border:1px solid rgba(255,230,0,.18);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px;}
+.feat-card h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.5px;margin-bottom:8px;}
+.feat-card p{font-size:14px;color:var(--m);line-height:1.65;}
+
+.stats{padding:90px 6vw;background:var(--bg2);border-top:1px solid var(--br);border-bottom:1px solid var(--br);}
+.stats-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;text-align:center;}
+.stat .num{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,84px);color:var(--y);line-height:1;text-shadow:0 0 30px var(--y-glow);}
+.stat .lbl{font-size:13px;color:var(--m);letter-spacing:1px;margin-top:6px;}
+
+.wall{padding:90px 0;overflow:hidden;}
+.wall .sec-head{padding:0 6vw;}
+.ticker{display:flex;gap:16px;width:max-content;animation:scrollX 40s linear infinite;}
+.ticker:hover{animation-play-state:paused;}
+@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticket{width:320px;flex-shrink:0;background:var(--c1);border:1px solid var(--br);border-radius:16px;padding:18px;}
+.ticket-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.ticket-plate{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--y);}
+.ticket-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;}
+.ticket-msg{font-size:13px;color:rgba(255,255,255,.8);line-height:1.5;}
+
+.final{padding:120px 6vw;text-align:center;position:relative;}
+.final::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(circle,rgba(255,230,0,.1) 0%,transparent 60%);filter:blur(40px);z-index:-1;}
+.final h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,9vw,120px);line-height:.86;margin-bottom:20px;}
+.final h2 .hl{color:var(--y);text-shadow:0 0 50px var(--y-glow);}
+.final p{font-size:clamp(16px,2vw,20px);color:var(--m);max-width:480px;margin:0 auto 40px;}
+.final .hero-cta-row{animation:none;opacity:1;}
+
+footer{padding:50px 6vw;border-top:1px solid var(--br);text-align:center;color:var(--m);font-size:13px;}
+footer .logo{justify-content:center;margin-bottom:14px;font-size:20px;}
+footer a{color:var(--m);text-decoration:none;margin:0 12px;transition:color .2s;}
+footer a:hover{color:var(--y);}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s;}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media(max-width:600px){.story-step{min-height:40vh;}nav{padding:14px 5vw;}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav id="nav">
+  <div class="logo"><div class="logo-beacon"></div>THE PARKING <span>IDIOT</span></div>
+  <a href="#download" class="nav-cta">Get the App</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge"><span class="pulse"></span>NOW LIVE IN CALGARY</div>
+  <h1>
+    <span class="line1">SPOT IT.</span>
+    <span class="line2">VERIFY IT.</span>
+    <span class="line3">ROAST IT.</span>
+  </h1>
+  <p class="hero-sub">Someone blocked your driveway? Stole your spot? <strong>The Parking Idiot</strong> lets you notify them in seconds — verified, anonymous, and very satisfying.</p>
+  <div class="hero-cta-row">
+    <a href="#download" class="store-btn">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.05 12.04c-.03-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.1-2.02-3.77-2.04-1.6-.16-3.13.94-3.94.94-.81 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.84 1.3 10.41.87 1.26 1.9 2.67 3.26 2.62 1.31-.05 1.8-.85 3.39-.85 1.58 0 2.03.85 3.41.82 1.41-.02 2.3-1.28 3.16-2.55 1-1.46 1.41-2.87 1.43-2.95-.03-.01-2.74-1.05-2.77-4.17zM14.53 4.41c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg>
+      <div><div class="st-top">Download on the</div><div class="st-big">App Store</div></div>
+    </a>
+    <a href="#download" class="store-btn">
+      <svg viewBox="0 0 24 24"><path fill="#FFE600" d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1L13 12.6v-.2L3.7 2.1l-.1.1z"/><path fill="#fff" d="M16.2 15.8L13 12.6v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.9 2.1z"/><path fill="#fff" d="M16.3 15.7L13 12.5 3.6 21.8c.4.4 1 .4 1.7.1l11-6.2z"/><path fill="#ccc" d="M16.3 9.3L5.3 3.1c-.7-.4-1.3-.3-1.7.1l9.4 9.3 3.3-3.2z"/></svg>
+      <div><div class="st-top">GET IT ON</div><div class="st-big">Google Play</div></div>
+    </a>
+  </div>
+  <div class="scroll-hint"><div class="scroll-mouse"></div>SCROLL</div>
+</header>
+
+<section class="story">
+  <div class="story-step">
+    <div class="story-num">01 — THE PROBLEM</div>
+    <h2>You park. You leave. <span class="strike">Someone blocks you in.</span></h2>
+    <p>Blocked driveways. Stolen spots. Fire lanes. Every driver has been there — furious, stuck, and completely powerless.</p>
+  </div>
+  <div class="story-step">
+    <div class="story-num">02 — THE OLD WAY</div>
+    <h2>Call the city. <span class="strike">Wait 3 days.</span> Nothing happens.</h2>
+    <p>Leaving an angry note is slow, anonymous, and risky. Towing is overkill. Until now, there was no fast, fair way to just... tell them.</p>
+  </div>
+  <div class="story-step">
+    <div class="story-num">03 — THE FIX</div>
+    <h2>Now you just <span class="hl">send a message.</span></h2>
+    <p>Type their plate. Verify it's really their car. Pick a witty roast. Hit send. They get notified instantly — and usually move within minutes.</p>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="showcase-label reveal">THE APP</div>
+  <h2 class="reveal">Parking justice,<br>in your pocket.</h2>
+  <div class="phone-float reveal">
+    <div class="phone-notch"></div>
+    <div class="phone-stripe"></div>
+    <div class="phone-content">
+      <div class="phone-beacon">🚨</div>
+      <div class="phone-title">THE<br>PARKING<br>IDIOT</div>
+      <div class="phone-tag">Spot it. Verify it. Roast it.</div>
+      <div class="phone-card phone-card-cta">
+        <div class="pc-t">🚨 Find the Parking Idiot</div>
+        <div class="pc-s">Enter plate · Verify · Roast →</div>
+      </div>
+      <div class="phone-card">
+        <div style="font-size:11px;color:var(--m);font-weight:600">YOUR CIVIC SCORE</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--y);line-height:1">847</div>
+        <div style="font-size:10px;color:var(--g);font-weight:700">🔥 5 day streak · Top 12%</div>
+      </div>
+    </div>
+    <div class="phone-stripe"></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="sec-head reveal">
+    <div class="kicker">WHY IT WORKS</div>
+    <h2>Built different.</h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">🛡️</div><h3>Anti-Prank Verified</h3><p>Before you can message anyone, you have to correctly identify their car from 3 options. No pranks. No fake reports. Just real accountability.</p></div>
+    <div class="feat-card"><div class="feat-icon">⚡</div><h3>Instant & Direct</h3><p>No waiting for the city. No tow trucks. The owner gets a notification on their phone in seconds — and usually fixes it fast.</p></div>
+    <div class="feat-card"><div class="feat-icon">🏆</div><h3>Wall of Shame</h3><p>The funniest, worst offences in your city — anonymised and public. Endlessly scrollable. Painfully relatable.</p></div>
+    <div class="feat-card"><div class="feat-icon">🎯</div><h3>Civic Score</h3><p>Earn points for accurate reports and resolved offences. Climb your city's leaderboard. Become a certified Street Warden.</p></div>
+    <div class="feat-card"><div class="feat-icon">🔥</div><h3>Witty Roasts</h3><p>Hand-crafted messages that roast the parking, never the person. Funny enough to share, polite enough to work.</p></div>
+    <div class="feat-card"><div class="feat-icon">👻</div><h3>Ghost Delivery</h3><p>Not registered yet? No problem. Your message waits for them — and delivers the second they join.</p></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat reveal"><div class="num" data-target="850">0</div><div class="lbl">CARS BLOCKED DAILY IN CITIES</div></div>
+    <div class="stat reveal"><div class="num" data-target="5" data-suffix="min">0</div><div class="lbl">AVG TIME TO RESOLUTION</div></div>
+    <div class="stat reveal"><div class="num" data-target="85" data-suffix="%">0</div><div class="lbl">OF DRIVERS HAVE BEEN BLOCKED</div></div>
+    <div class="stat reveal"><div class="num" data-target="100" data-suffix="%">0</div><div class="lbl">PURE SATISFACTION</div></div>
+  </div>
+</section>
+
+<section class="wall">
+  <div class="sec-head reveal">
+    <div class="kicker">LIVE FROM THE STREETS</div>
+    <h2>The Wall of Shame.</h2>
+  </div>
+  <div class="ticker" id="ticker"></div>
+</section>
+
+<section class="final" id="download">
+  <h2 class="reveal">Every bad parker<br>is about to <span class="hl">meet their match.</span></h2>
+  <p class="reveal">Join the patrol. Download The Parking Idiot and take back your streets — one roast at a time.</p>
+  <div class="hero-cta-row reveal">
+    <a href="#" class="store-btn">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.05 12.04c-.03-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.1-2.02-3.77-2.04-1.6-.16-3.13.94-3.94.94-.81 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.84 1.3 10.41.87 1.26 1.9 2.67 3.26 2.62 1.31-.05 1.8-.85 3.39-.85 1.58 0 2.03.85 3.41.82 1.41-.02 2.3-1.28 3.16-2.55 1-1.46 1.41-2.87 1.43-2.95-.03-.01-2.74-1.05-2.77-4.17zM14.53 4.41c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg>
+      <div><div class="st-top">Download on the</div><div class="st-big">App Store</div></div>
+    </a>
+    <a href="#" class="store-btn">
+      <svg viewBox="0 0 24 24"><path fill="#FFE600" d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1L13 12.6v-.2L3.7 2.1l-.1.1z"/><path fill="#fff" d="M16.2 15.8L13 12.6v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.9 2.1z"/><path fill="#fff" d="M16.3 15.7L13 12.5 3.6 21.8c.4.4 1 .4 1.7.1l11-6.2z"/><path fill="#ccc" d="M16.3 9.3L5.3 3.1c-.7-.4-1.3-.3-1.7.1l9.4 9.3 3.3-3.2z"/></svg>
+      <div><div class="st-top">GET IT ON</div><div class="st-big">Google Play</div></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><div class="logo-beacon"></div>THE PARKING <span style="color:var(--y)">IDIOT</span></div>
+  <div style="margin-bottom:14px">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a><a href="#">For Cities</a>
+  </div>
+  <div>© 2026 The Parking Idiot · Made in Calgary 🇨🇦</div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.15});
+document.querySelectorAll('.story-step,.reveal,.feat-card').forEach((el,i)=>{
+  if(el.classList.contains('feat-card'))el.style.transitionDelay=(i%6*.08)+'s';
+  io.observe(el);
+});
+
+const counters=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=+el.dataset.target,suffix=el.dataset.suffix||'';
+      let cur=0;const step=target/40;
+      const tick=()=>{cur+=step;if(cur<target){el.textContent=Math.floor(cur)+suffix;requestAnimationFrame(tick);}else{el.textContent=target+suffix;}};
+      tick();counters.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.num').forEach(el=>counters.observe(el));
+
+const wallData=[
+  {plate:'MX**92',off:'Blocked Driveway',c:'#FF453A',msg:'Whoever taught you parking owes me an apology.'},
+  {plate:'TK**41',off:'Stole My Spot',c:'#FF9F0A',msg:'That spot has my name on it. Spiritually and legally.'},
+  {plate:'PQ**12',off:'Fire Lane',c:'#FF453A',msg:'The fire is, hypothetically, very disappointed.'},
+  {plate:'RZ**78',off:'Two Spots',c:'#4A90D9',msg:'Two spots for one car is impressive math.'},
+  {plate:'JY**33',off:'Loading Zone',c:'#888',msg:'Unless your car is delivering something, you are freestyling.'},
+  {plate:'KN**55',off:'Snow Route',c:'#6FA8DC',msg:'The street cleaner is coming. You will not win.'},
+];
+const ticker=document.getElementById('ticker');
+const buildTickets=()=>wallData.map(w=>`
+  <div class="ticket">
+    <div class="ticket-top">
+      <div class="ticket-plate">${w.plate}</div>
+      <div class="ticket-badge" style="background:${w.c}22;color:${w.c}">${w.off}</div>
+    </div>
+    <div class="ticket-msg">"${w.msg}"</div>
+  </div>`).join('');
+ticker.innerHTML=buildTickets()+buildTickets();
+</script>
+</body>
+</html>
